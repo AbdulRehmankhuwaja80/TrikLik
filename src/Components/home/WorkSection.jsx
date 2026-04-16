@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useCallback, memo } from "react";
-import "../Styles/Home.css";
-import img  from "../assets/ph5.png";
-import img1 from "../assets/Latte.png";
-import img2 from "../assets/Lazy6.png";
+import "../../Styles/Home.css";
+import img  from "../../assets/ph5.png";
+import img1 from "../../assets/Latte.png";
+import img2 from "../../assets/Lazy6.png";
+import { useNavigate } from "react-router-dom";
 
 const SLIDES = [
   { id: 1, image: img,  title: "PH5 Coffee Shop",       category: "Branding" },
   { id: 2, image: img1, title: "Latte Coffees Campaign", category: "Campaign" },
   { id: 3, image: img2, title: "Lazy6 Clothing",         category: "Fashion"  },
 ];
-
 const TOTAL    = SLIDES.length;
 const INTERVAL = 2000;
 
@@ -18,13 +18,13 @@ const Dots = memo(({ current, onSelect }) => (
   <div className="wk-dots" role="tablist" aria-label="Select slide">
     {SLIDES.map((s, i) => (
       <button
-        key={s.id}
-        type="button"
-        role="tab"
-        aria-selected={i === current}
-        aria-label={s.title}
-        className={`wk-dot${i === current ? " active" : ""}`}
-        onClick={() => onSelect(i)}
+      key={s.id}
+      type="button"
+      role="tab"
+      aria-selected={i === current}
+      aria-label={s.title}
+      className={`wk-dot${i === current ? " active" : ""}`}
+      onClick={() => onSelect(i)}
       />
     ))}
   </div>
@@ -33,10 +33,10 @@ const Dots = memo(({ current, onSelect }) => (
 /* ── Arrow — rendered but hidden on mobile via CSS ──────────── */
 const NavBtn = memo(({ dir, onClick }) => (
   <button
-    type="button"
-    className={`wk-nav wk-nav--${dir}`}
-    onClick={onClick}
-    aria-label={dir === "prev" ? "Previous project" : "Next project"}
+  type="button"
+  className={`wk-nav wk-nav--${dir}`}
+  onClick={onClick}
+  aria-label={dir === "prev" ? "Previous project" : "Next project"}
   >
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       {dir === "prev"
@@ -49,6 +49,7 @@ const NavBtn = memo(({ dir, onClick }) => (
 
 /* ── Main ───────────────────────────────────────────────────── */
 const WorkSection = () => {
+  const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
   const [loaded,  setLoaded]  = useState(new Set([0]));
   const [paused,  setPaused]  = useState(false);
@@ -72,7 +73,9 @@ const WorkSection = () => {
 
   const goNext = useCallback(() => setCurrent(p => (p + 1) % TOTAL), []);
   const goPrev = useCallback(() => setCurrent(p => (p - 1 + TOTAL) % TOTAL), []);
-
+  const gotoall = () => {
+    navigate("./AllProjects");
+      }
   return (
     <section id="work" className="wk-section" aria-labelledby="wk-heading">
       <div className="wk-inner">
@@ -96,7 +99,7 @@ const WorkSection = () => {
             that actually performs.
           </p>
 
-          <button type="button" className="wk-btn" aria-label="View all projects">
+          <button type="button" onClick={gotoall} className="wk-btn" aria-label="View all projects">
             View All Projects
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6"

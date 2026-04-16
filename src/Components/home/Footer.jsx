@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import "../Styles/Home.css";
+import "../../Styles/Home.css";
 
 const navLinks = [
   { href: "#home",     label: "Home" },

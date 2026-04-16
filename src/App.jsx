@@ -1,64 +1,66 @@
-import React, { useEffect, useState, Suspense, lazy } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React, { useEffect, useState } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 
-import NavBar from "./Components/NavBar";
-import HeroSection from "./Components/HeroSection";
-import Loader from "./Components/Loader";
-import CustomCursor from "./Components/CustomCursor";
+import Home from "./Components/home/home";
+import NavBar from "./Components/home/NavBar";
+import Footer from "./Components/home/Footer";
+import AllProjects from "./Components/home/AllProjects";
+import Loader from "./Components/home/Loader";
+import CustomCursor from "./Components/home/CustomCursor";
 
-const Main = lazy(() => import("./Components/Main"));
-const ServicesSection = lazy(() => import("./Components/ServicesSection"));
-const WorkSection = lazy(() => import("./Components/WorkSection"));
-const ReviewSection = lazy(() => import("./Components/ReviewSection"));
-const ContactUs = lazy(() => import("./Components/ContactUs"));
-const Footer = lazy(() => import("./Components/Footer"));
+const Layout = ({ children }) => {
+  return (
+    <>
+      <NavBar />
+      {children}
+      <Footer />
+    </>
+  );
+};
 
 const App = () => {
-  const [loading, setLoading] = useState(true);
+  const location = useLocation();
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    AOS.init({
-      duration: 2000,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 0,
-    });
+    setLoading(true);
 
-    const timer = setTimeout(() => setLoading(false), 3000);
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500); // ⏱ 1.5 sec
+
     return () => clearTimeout(timer);
-  }, []);
+  }, [location]);
 
+  // Show loader during navigation
   if (loading) {
-    return <Loader />;
+    return (
+      <>
+        <Loader />
+        <CustomCursor /> {/* ✅ cursor even during loading */}
+      </>
+    );
   }
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
-
-      <header>
-        <NavBar />
-        <HeroSection />
-      </header>
-
-      <main id="main-content" aria-label="Main content">
-        <Suspense fallback={<div style={{ minHeight: "200px" }} aria-hidden="true" />}>
-          <Main />
-          <ServicesSection />
-          <WorkSection />
-          <ReviewSection />
-          <ContactUs />
-        </Suspense>
-      </main>
-
-      <Suspense fallback={<div style={{ minHeight: "80px" }} aria-hidden="true" />}>
-        <Footer />
-      </Suspense>
-
+      {/* ✅ Global Cursor */}
       <CustomCursor />
+
+      <Routes>
+        {/* Home */}
+        <Route path="/" element={<Home />} />
+
+        {/* All Projects */}
+        <Route
+          path="/AllProjects"
+          element={
+            <Layout>
+              <AllProjects />
+            </Layout>
+          }
+        />
+      </Routes>
     </>
   );
 };

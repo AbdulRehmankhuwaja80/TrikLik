@@ -1,9 +1,9 @@
 import React, { memo } from "react";
-import "../Styles/Home.css";
+import "../../Styles/Home.css";
 
-import image from "../assets/Digital.png";
-import image1 from "../assets/Web.png";
-import image2 from "../assets/Video.png";
+import image from "../../assets/Digital.png";
+import image1 from "../../assets/Web.png";
+import image2 from "../../assets/Video.png";
 
 const services = [
   {

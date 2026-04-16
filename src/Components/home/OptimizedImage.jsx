@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getOptimalImageFormat, preloadImage } from "../utils/imageOptimizer";
+import { getOptimalImageFormat, preloadImage } from "../../utils/imageOptimizer";
 
 /**
  * OptimizedImage Component

@@ -1,6 +1,6 @@
 import React, { memo } from "react";
-import "../Styles/Home.css";
-import img3 from "../assets/img3.png";
+import "../../Styles/Home.css";
+import img3 from "../../assets/img3.png";
 
 const pillars = [
   { text: "Bold Ideas" },

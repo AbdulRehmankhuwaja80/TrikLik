@@ -1,6 +1,6 @@
 import React, { memo } from "react";
-import "../Styles/Home.css";
-import reviewImg from "../assets/dummy.png";
+import "../../Styles/Home.css";
+import reviewImg from "../../assets/dummy.png";
 
 const stats = [
   { value: "4.9", label: "Average Rating" },

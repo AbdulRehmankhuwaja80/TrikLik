@@ -1,5 +1,5 @@
 import React, { memo, useState } from "react";
-import "../Styles/Home.css";
+import "../../Styles/Home.css";
 
 const INITIAL_VALUES = {
   name: "",
